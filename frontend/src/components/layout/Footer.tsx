@@ -2,10 +2,12 @@ import { Link } from 'react-router-dom'
 import { Lock, Mail } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from '../icons/BrandIcons'
 import { profile } from '../../data/profile'
+import { useSecrets } from '../../secrets/SecretsProvider'
 import styles from './Footer.module.css'
 
 export default function Footer() {
   const year = new Date().getFullYear()
+  const { count, total } = useSecrets()
 
   return (
     <footer className={styles.footer}>
@@ -29,6 +31,13 @@ export default function Footer() {
             <Mail size={18} />
           </a>
         </div>
+
+        {/* Secrets counter — only appears once the first one is found. */}
+        {count > 0 && (
+          <span className={styles.secrets} title="Easter eggs you've discovered">
+            secrets: {count}/{total}
+          </span>
+        )}
 
         {/* The subtle breadcrumb to /top-secret — for the curious. */}
         <Link to="/top-secret" className={styles.classified} aria-label="Classified">

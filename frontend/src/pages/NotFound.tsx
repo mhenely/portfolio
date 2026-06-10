@@ -1,9 +1,16 @@
+import { useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
+import { useSecrets } from '../secrets/SecretsProvider'
 import styles from './NotFound.module.css'
 
 export default function NotFound() {
   const { pathname } = useLocation()
+  const { discover } = useSecrets()
+
+  useEffect(() => {
+    discover('void')
+  }, [discover])
 
   return (
     <article className={styles.page}>

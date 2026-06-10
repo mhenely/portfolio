@@ -28,6 +28,14 @@ export default function Nav() {
               {s.label}
             </Link>
           ))}
+          <button
+            className={styles.cmdk}
+            onClick={() => window.dispatchEvent(new CustomEvent('palette:open'))}
+            aria-label="Open command palette"
+          >
+            <span className={styles.cmdkKey}>⌘</span>
+            <span className={styles.cmdkKey}>K</span>
+          </button>
         </nav>
 
         <button

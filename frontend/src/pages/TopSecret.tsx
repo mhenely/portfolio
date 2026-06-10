@@ -1,7 +1,9 @@
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, Download, Mail } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from '../components/icons/BrandIcons'
 import { profile, resume, skills } from '../data/profile'
+import { useSecrets } from '../secrets/SecretsProvider'
 import type { ResumeEntry } from '../types'
 import styles from './TopSecret.module.css'
 
@@ -27,6 +29,12 @@ function Entry({ entry }: { entry: ResumeEntry }) {
 }
 
 export default function TopSecret() {
+  const { discover } = useSecrets()
+
+  useEffect(() => {
+    discover('top-secret')
+  }, [discover])
+
   return (
     <article className={styles.page}>
       <Link to="/" className={styles.back}>

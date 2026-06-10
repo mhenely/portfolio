@@ -54,6 +54,31 @@
   color: var(--text);
 }
 
+.cmdk {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 4px 7px;
+  color: var(--text-muted);
+  transition:
+    border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.cmdk:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.cmdkKey {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1;
+}
+
 .menuBtn {
   display: none;
   background: none;
