@@ -1,23 +1,27 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { Menu, X } from 'lucide-react'
-import { profile } from '../../data/profile'
-import styles from './Nav.module.css'
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { Menu, X } from "lucide-react";
+import { profile } from "../../data/profile";
+import styles from "./Nav.module.css";
 
 const sections = [
-  { hash: 'projects', label: 'Projects' },
-  { hash: 'about', label: 'About' },
-  { hash: 'skills', label: 'Skills' },
-  { hash: 'contact', label: 'Contact' },
-]
+  { hash: "projects", label: "Projects" },
+  { hash: "about", label: "About" },
+  { hash: "skills", label: "Skills" },
+  { hash: "contact", label: "Contact" },
+];
 
 export default function Nav() {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(false);
 
   return (
     <header className={styles.nav}>
       <div className={styles.inner}>
-        <Link to="/" className={styles.brand} aria-label={`${profile.name} — home`}>
+        <Link
+          to="/"
+          className={styles.brand}
+          aria-label={`${profile.name} — home`}
+        >
           <span className={styles.brandMark}>MH</span>
           <span className={styles.brandName}>{profile.name}</span>
         </Link>
@@ -30,7 +34,9 @@ export default function Nav() {
           ))}
           <button
             className={styles.cmdk}
-            onClick={() => window.dispatchEvent(new CustomEvent('palette:open'))}
+            onClick={() =>
+              window.dispatchEvent(new CustomEvent("palette:open"))
+            }
             aria-label="Open command palette"
           >
             <span className={styles.cmdkKey}>⌘</span>
@@ -40,7 +46,7 @@ export default function Nav() {
 
         <button
           className={styles.menuBtn}
-          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
         >
@@ -63,5 +69,5 @@ export default function Nav() {
         </nav>
       )}
     </header>
-  )
+  );
 }

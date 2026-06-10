@@ -1,6 +1,6 @@
-import Section from '../ui/Section'
-import { skills } from '../../data/profile'
-import styles from './Skills.module.css'
+import Section from "../ui/Section";
+import { skills } from "../../data/profile";
+import styles from "./Skills.module.css";
 
 export default function Skills() {
   return (
@@ -20,5 +20,5 @@ export default function Skills() {
         ))}
       </div>
     </Section>
-  )
+  );
 }

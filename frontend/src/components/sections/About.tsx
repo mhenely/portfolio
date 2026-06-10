@@ -1,7 +1,7 @@
-import { ShoppingBag, ExternalLink } from 'lucide-react'
-import Section from '../ui/Section'
-import { profile } from '../../data/profile'
-import styles from './About.module.css'
+import { ShoppingBag, ExternalLink } from "lucide-react";
+import Section from "../ui/Section";
+import { profile } from "../../data/profile";
+import styles from "./About.module.css";
 
 export default function About() {
   return (
@@ -14,14 +14,23 @@ export default function About() {
         </div>
 
         <aside className={styles.storeCard}>
-          <ShoppingBag size={22} className={styles.storeIcon} aria-hidden="true" />
+          <ShoppingBag
+            size={22}
+            className={styles.storeIcon}
+            aria-hidden="true"
+          />
           <h3 className={styles.storeTitle}>Want to really get to know me?</h3>
           <p className={styles.storeText}>
-            I built a store where the products are my interests and the things that shaped me.
-            Browse the collection.
+            I built a store where the products are my interests and the things
+            that shaped me. Browse the collection.
           </p>
           {profile.storeUrl ? (
-            <a className={styles.storeBtn} href={profile.storeUrl} target="_blank" rel="noreferrer">
+            <a
+              className={styles.storeBtn}
+              href={profile.storeUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
               <ExternalLink size={16} /> Browse the collection
             </a>
           ) : (
@@ -30,5 +39,5 @@ export default function About() {
         </aside>
       </div>
     </Section>
-  )
+  );
 }

@@ -1,16 +1,16 @@
-import { useParams, Link } from 'react-router-dom'
-import { ArrowLeft, ExternalLink, ImageIcon } from 'lucide-react'
-import { GithubIcon } from '../components/icons/BrandIcons'
-import { caseStudies, projects } from '../data/profile'
-import NotFound from './NotFound'
-import styles from './CaseStudy.module.css'
+import { useParams, Link } from "react-router-dom";
+import { ArrowLeft, ExternalLink, ImageIcon } from "lucide-react";
+import { GithubIcon } from "../components/icons/BrandIcons";
+import { caseStudies, projects } from "../data/profile";
+import NotFound from "./NotFound";
+import styles from "./CaseStudy.module.css";
 
 export default function CaseStudy() {
-  const { slug } = useParams()
-  const study = caseStudies.find((c) => c.slug === slug)
-  const project = projects.find((p) => p.slug === slug)
+  const { slug } = useParams();
+  const study = caseStudies.find((c) => c.slug === slug);
+  const project = projects.find((p) => p.slug === slug);
 
-  if (!study || !project) return <NotFound />
+  if (!study || !project) return <NotFound />;
 
   return (
     <article className={styles.page}>
@@ -24,12 +24,22 @@ export default function CaseStudy() {
         <p className={styles.summary}>{study.summary}</p>
         <div className={styles.headerActions}>
           {study.url && (
-            <a className={styles.primary} href={study.url} target="_blank" rel="noreferrer">
+            <a
+              className={styles.primary}
+              href={study.url}
+              target="_blank"
+              rel="noreferrer"
+            >
               <ExternalLink size={16} /> Visit live site
             </a>
           )}
           {project.repo && (
-            <a className={styles.ghost} href={project.repo} target="_blank" rel="noreferrer">
+            <a
+              className={styles.ghost}
+              href={project.repo}
+              target="_blank"
+              rel="noreferrer"
+            >
               <GithubIcon size={16} /> View code
             </a>
           )}
@@ -42,7 +52,9 @@ export default function CaseStudy() {
         ) : (
           <div className={styles.heroPlaceholder}>
             <ImageIcon size={28} />
-            <span>Add a screenshot in /public and set `image` in the data file</span>
+            <span>
+              Add a screenshot in /public and set `image` in the data file
+            </span>
           </div>
         )}
       </div>
@@ -81,5 +93,5 @@ export default function CaseStudy() {
         </aside>
       </div>
     </article>
-  )
+  );
 }

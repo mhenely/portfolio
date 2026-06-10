@@ -1,6 +1,6 @@
-import { Link } from 'react-router-dom'
-import { profile } from '../../data/profile'
-import styles from './Hero.module.css'
+import { Link } from "react-router-dom";
+import { profile } from "../../data/profile";
+import styles from "./Hero.module.css";
 
 export default function Hero() {
   return (
@@ -31,13 +31,17 @@ export default function Hero() {
             </div>
             <pre className={styles.termBody}>
               <code>
-                <span className={styles.prompt}>$</span> whoami{'\n'}
-                <span className={styles.out}>→ {profile.name.toLowerCase()}</span>
-                {'\n'}
-                <span className={styles.prompt}>$</span> cat role.txt{'\n'}
-                <span className={styles.out}>→ {profile.role.toLowerCase()}</span>
-                {'\n'}
-                <span className={styles.prompt}>$</span> ./hire --me{'\n'}
+                <span className={styles.prompt}>$</span> whoami{"\n"}
+                <span className={styles.out}>
+                  → {profile.name.toLowerCase()}
+                </span>
+                {"\n"}
+                <span className={styles.prompt}>$</span> cat role.txt{"\n"}
+                <span className={styles.out}>
+                  → {profile.role.toLowerCase()}
+                </span>
+                {"\n"}
+                <span className={styles.prompt}>$</span> ./hire --me{"\n"}
                 <span className={styles.out}>
                   → <span className={styles.available}>available</span>
                 </span>
@@ -48,5 +52,5 @@ export default function Hero() {
         </div>
       </div>
     </section>
-  )
+  );
 }

@@ -1,13 +1,13 @@
-import { Link } from 'react-router-dom'
-import { Lock, Mail } from 'lucide-react'
-import { GithubIcon, LinkedinIcon } from '../icons/BrandIcons'
-import { profile } from '../../data/profile'
-import { useSecrets } from '../../secrets/SecretsProvider'
-import styles from './Footer.module.css'
+import { Link } from "react-router-dom";
+import { Lock, Mail } from "lucide-react";
+import { GithubIcon, LinkedinIcon } from "../icons/BrandIcons";
+import { profile } from "../../data/profile";
+import { useSecrets } from "../../secrets/SecretsProvider";
+import styles from "./Footer.module.css";
 
 export default function Footer() {
-  const year = new Date().getFullYear()
-  const { count, total } = useSecrets()
+  const year = new Date().getFullYear();
+  const { count, total } = useSecrets();
 
   return (
     <footer className={styles.footer}>
@@ -18,12 +18,22 @@ export default function Footer() {
 
         <div className={styles.social}>
           {profile.github && (
-            <a href={profile.github} aria-label="GitHub" target="_blank" rel="noreferrer">
+            <a
+              href={profile.github}
+              aria-label="GitHub"
+              target="_blank"
+              rel="noreferrer"
+            >
               <GithubIcon size={18} />
             </a>
           )}
           {profile.linkedin && (
-            <a href={profile.linkedin} aria-label="LinkedIn" target="_blank" rel="noreferrer">
+            <a
+              href={profile.linkedin}
+              aria-label="LinkedIn"
+              target="_blank"
+              rel="noreferrer"
+            >
               <LinkedinIcon size={18} />
             </a>
           )}
@@ -34,17 +44,24 @@ export default function Footer() {
 
         {/* Secrets counter — only appears once the first one is found. */}
         {count > 0 && (
-          <span className={styles.secrets} title="Easter eggs you've discovered">
+          <span
+            className={styles.secrets}
+            title="Easter eggs you've discovered"
+          >
             secrets: {count}/{total}
           </span>
         )}
 
         {/* The subtle breadcrumb to /top-secret — for the curious. */}
-        <Link to="/top-secret" className={styles.classified} aria-label="Classified">
+        <Link
+          to="/top-secret"
+          className={styles.classified}
+          aria-label="Classified"
+        >
           <Lock size={13} />
           <span>classified</span>
         </Link>
       </div>
     </footer>
-  )
+  );
 }

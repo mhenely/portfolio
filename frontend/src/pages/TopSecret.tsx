@@ -1,11 +1,11 @@
-import { useEffect } from 'react'
-import { Link } from 'react-router-dom'
-import { ArrowLeft, Download, Mail } from 'lucide-react'
-import { GithubIcon, LinkedinIcon } from '../components/icons/BrandIcons'
-import { profile, resume, skills } from '../data/profile'
-import { useSecrets } from '../secrets/SecretsProvider'
-import type { ResumeEntry } from '../types'
-import styles from './TopSecret.module.css'
+import { useEffect } from "react";
+import { Link } from "react-router-dom";
+import { ArrowLeft, Download, Mail } from "lucide-react";
+import { GithubIcon, LinkedinIcon } from "../components/icons/BrandIcons";
+import { profile, resume, skills } from "../data/profile";
+import { useSecrets } from "../secrets/SecretsProvider";
+import type { ResumeEntry } from "../types";
+import styles from "./TopSecret.module.css";
 
 function Entry({ entry }: { entry: ResumeEntry }) {
   return (
@@ -25,15 +25,15 @@ function Entry({ entry }: { entry: ResumeEntry }) {
         </ul>
       )}
     </div>
-  )
+  );
 }
 
 export default function TopSecret() {
-  const { discover } = useSecrets()
+  const { discover } = useSecrets();
 
   useEffect(() => {
-    discover('top-secret')
-  }, [discover])
+    discover("top-secret");
+  }, [discover]);
 
   return (
     <article className={styles.page}>
@@ -42,14 +42,15 @@ export default function TopSecret() {
       </Link>
 
       <div className={styles.banner}>
-        <span className={styles.prompt}>$</span> access --level=recruiter{'\n'}
+        <span className={styles.prompt}>$</span> access --level=recruiter{"\n"}
         <span className={styles.granted}>→ access granted. welcome.</span>
       </div>
 
       <header className={styles.header}>
         <h1 className={styles.title}>The resume</h1>
         <p className={styles.lede}>
-          You went looking — so here’s the good stuff, no gatekeeping. Read it here or take the PDF.
+          You went looking — so here’s the good stuff, no gatekeeping. Read it
+          here or take the PDF.
         </p>
         <div className={styles.actions}>
           {profile.resumeUrl && (
@@ -61,12 +62,22 @@ export default function TopSecret() {
             <Mail size={16} /> {profile.email}
           </a>
           {profile.linkedin && (
-            <a className={styles.ghost} href={profile.linkedin} target="_blank" rel="noreferrer">
+            <a
+              className={styles.ghost}
+              href={profile.linkedin}
+              target="_blank"
+              rel="noreferrer"
+            >
               <LinkedinIcon size={16} /> LinkedIn
             </a>
           )}
           {profile.github && (
-            <a className={styles.ghost} href={profile.github} target="_blank" rel="noreferrer">
+            <a
+              className={styles.ghost}
+              href={profile.github}
+              target="_blank"
+              rel="noreferrer"
+            >
               <GithubIcon size={16} /> GitHub
             </a>
           )}
@@ -95,13 +106,15 @@ export default function TopSecret() {
       <section className={styles.block}>
         <h2 className={styles.blockTitle}>Skills</h2>
         <ul className={styles.skills}>
-          {skills.flatMap((g) => g.items).map((item) => (
-            <li key={item} className={styles.tag}>
-              {item}
-            </li>
-          ))}
+          {skills
+            .flatMap((g) => g.items)
+            .map((item) => (
+              <li key={item} className={styles.tag}>
+                {item}
+              </li>
+            ))}
         </ul>
       </section>
     </article>
-  )
+  );
 }
