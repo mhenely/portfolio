@@ -37,6 +37,8 @@ export interface Project {
   hasCaseStudy: boolean
   /** label override for the primary link (e.g. "Browse the store") */
   demoLabel?: string
+  /** optional screenshot path (in /public); falls back to a placeholder */
+  image?: string
 }
 
 export interface CaseStudy {
