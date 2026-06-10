@@ -5,7 +5,7 @@
 //  Placeholders are marked with TODO.
 // ============================================================================
 
-import type { Profile, Project, SkillGroup, CaseStudy } from '../types'
+import type { Profile, Project, SkillGroup, CaseStudy, ResumeData } from '../types'
 
 export const profile: Profile = {
   // --- Hero / intro -------------------------------------------------------
@@ -87,6 +87,39 @@ export const projects: Project[] = [
     demoLabel: 'Browse the store',
   },
 ]
+
+// --- Resume (rendered inline on /top-secret) ------------------------------
+// Also drop a matching PDF at /public/resume.pdf for the download button.
+export const resume: ResumeData = {
+  summary:
+    'TODO: a 2–3 sentence professional summary — who you are, what you do, and what ' +
+    'you’re looking for.',
+  experience: [
+    {
+      title: 'TODO: Job title',
+      org: 'TODO: Company',
+      period: 'TODO: 2024 — Present',
+      points: [
+        'TODO: an accomplishment with a number or outcome attached.',
+        'TODO: another responsibility or win.',
+      ],
+    },
+    {
+      title: 'TODO: Earlier role',
+      org: 'TODO: Company',
+      period: 'TODO: 2022 — 2024',
+      points: ['TODO: what you did and the impact.'],
+    },
+  ],
+  education: [
+    {
+      title: 'TODO: Degree / program',
+      org: 'TODO: School',
+      period: 'TODO: Year',
+      points: [],
+    },
+  ],
+}
 
 // --- Case studies ---------------------------------------------------------
 // Only projects with hasCaseStudy: true need an entry here (keyed by slug).

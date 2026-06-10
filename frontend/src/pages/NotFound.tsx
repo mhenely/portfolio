@@ -1,24 +1,36 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
-import styles from './Page.module.css'
+import styles from './NotFound.module.css'
 
 export default function NotFound() {
+  const { pathname } = useLocation()
+
   return (
     <article className={styles.page}>
-      <p className={styles.tag}>error 404</p>
-      <h1 className={styles.title}>This page went off-grid</h1>
-      <p className={styles.lead}>
-        Nothing lives at this URL — but if you’re the poking-around type, you might enjoy{' '}
-        <Link to="/top-secret" style={{ color: 'var(--accent)' }}>
-          somewhere you’re not supposed to be
-        </Link>
-        .
-      </p>
-      <p style={{ marginTop: 32 }}>
-        <Link to="/" className={styles.back}>
-          <ArrowLeft size={16} /> Back home
-        </Link>
-      </p>
+      <div className={styles.term}>
+        <p className={styles.line}>
+          <span className={styles.prompt}>$</span> cd {pathname}
+        </p>
+        <p className={styles.error}>bash: cd: {pathname}: No such file or directory</p>
+        <p className={styles.line}>
+          <span className={styles.prompt}>$</span> ls ./suggestions
+        </p>
+        <p className={styles.hint}>
+          → 404. This page doesn’t exist. But the poking-around type usually enjoys{' '}
+          <Link to="/top-secret" className={styles.secret}>
+            /top-secret
+          </Link>
+          .
+        </p>
+        <p className={styles.line}>
+          <span className={styles.prompt}>$</span>
+          <span className={styles.cursor} />
+        </p>
+      </div>
+
+      <Link to="/" className={styles.back}>
+        <ArrowLeft size={16} /> Back home
+      </Link>
     </article>
   )
 }

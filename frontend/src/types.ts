@@ -52,3 +52,16 @@ export interface CaseStudy {
   /** quick facts shown in a sidebar */
   facts: { label: string; value: string }[]
 }
+
+export interface ResumeEntry {
+  title: string
+  org: string
+  period: string
+  points: string[]
+}
+
+export interface ResumeData {
+  summary: string
+  experience: ResumeEntry[]
+  education: ResumeEntry[]
+}
