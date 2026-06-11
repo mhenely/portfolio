@@ -89,7 +89,7 @@ export const projects: Project[] = [
       "that shape who I am. Browse the collection to get to know me.",
     tech: ["React", "Vite"], // TODO: real stack
     demo: "", // TODO: add the live URL once hosted (or it falls back to profile.storeUrl)
-    repo: "",
+    repo: "https://github.com/mhenely/onlineStore",
     featured: false,
     hasCaseStudy: false,
     demoLabel: "Browse the store",
