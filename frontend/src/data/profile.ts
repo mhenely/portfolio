@@ -40,7 +40,7 @@ export const profile: Profile = {
   linkedin: "https://linkedin.com/in/matt-henely",
   twitter: "", // optional
   resumeUrl: "/resume.pdf", // TODO: drop your resume PDF in /public as resume.pdf
-  storeUrl: "", // TODO: the live URL of the "me" store once hosted ('' = coming soon)
+  storeUrl: "https://mhenely.netlify.app",
 };
 
 // --- Skills ---------------------------------------------------------------
