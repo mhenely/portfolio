@@ -35,7 +35,7 @@ export const profile: Profile = {
 
   // --- Contact / social ---------------------------------------------------
   // Leave any field '' to hide that link.
-  email: "matt.henely8@gmail.com", // NOTE: your resumes use henely.matt@gmail.com — pick one and standardize
+  email: "henely.matt@gmail.com",
   github: "https://github.com/mhenely",
   linkedin: "https://linkedin.com/in/matt-henely",
   twitter: "", // optional
