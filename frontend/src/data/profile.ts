@@ -16,23 +16,28 @@ import type {
 export const profile: Profile = {
   // --- Hero / intro -------------------------------------------------------
   name: "Matt Henely",
-  role: "Software Developer",
+  role: "Software Engineer",
   tagline:
-    "I build clean, reliable web applications and the tools behind them.",
+    "Licensed attorney turned full-stack engineer — I build and ship real products, end to end.",
 
   // --- About --------------------------------------------------------------
   about: [
-    "I’m a developer who enjoys turning ideas into working software. I care about " +
-      "readable code, thoughtful UX, and shipping things that actually solve a problem.",
-    "Two of the projects below are products I’m actively building out. The third is a " +
-      "little different — it’s a store where the “products” are pieces of who I am. Take a look around.",
+    "I’m a licensed attorney turned software engineer. After law school and time in " +
+      "practice, I moved into building software — and found I approach it the same way I " +
+      "approached cases: carefully, end to end, and obsessed with the details that matter.",
+    "Since then I’ve designed and shipped full-stack products solo, from a stand-up comedy " +
+      "workbench to a real-time restaurant decision app. I care about readable code, " +
+      "thoughtful UX, and the unglamorous engineering — auth, caching, real-time, tests — " +
+      "that makes a product actually hold up.",
+    "The legal background isn’t a detour; it’s an edge. I’m especially drawn to problems " +
+      "where understanding regulation, contracts, or compliance is half the work.",
   ],
 
   // --- Contact / social ---------------------------------------------------
   // Leave any field '' to hide that link.
-  email: "matt.henely8@gmail.com",
-  github: "https://github.com/", // TODO: your GitHub profile URL
-  linkedin: "", // TODO: e.g. https://linkedin.com/in/yourusername
+  email: "matt.henely8@gmail.com", // NOTE: your resumes use henely.matt@gmail.com — pick one and standardize
+  github: "https://github.com/mhenely",
+  linkedin: "https://linkedin.com/in/matt-henely",
   twitter: "", // optional
   resumeUrl: "/resume.pdf", // TODO: drop your resume PDF in /public as resume.pdf
   storeUrl: "", // TODO: the live URL of the "me" store once hosted ('' = coming soon)
