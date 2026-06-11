@@ -103,7 +103,7 @@ export default function Projects() {
                   rel="noreferrer"
                 >
                   <GithubIcon size={16} />
-                  Code
+                  GitHub
                 </a>
               )}
             </div>
@@ -113,7 +113,19 @@ export default function Projects() {
         {/* The rest — click to feature ------------------------------------ */}
         <ul className={styles.grid}>
           {rest.map((p) => (
-            <li key={p.slug}>
+            <li key={p.slug} className={styles.cardWrap}>
+              {/* GitHub link is a sibling of the feature button (never nested) */}
+              {p.repo && (
+                <a
+                  className={styles.cardRepo}
+                  href={p.repo}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`${p.title} on GitHub`}
+                >
+                  <GithubIcon size={16} />
+                </a>
+              )}
               <button
                 className={styles.card}
                 onClick={() => setFeaturedSlug(p.slug)}
