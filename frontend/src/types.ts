@@ -3,6 +3,8 @@
 export interface Profile {
   name: string;
   credentials: string[];
+  /** path to a square headshot in /public */
+  photo: string;
   intro: string;
   about: string[];
   location: string;
@@ -16,6 +18,8 @@ export interface Profile {
 /** One requirement followed through to the work it led to and how it's checked. */
 export interface TraceRow {
   project: string;
+  /** a few words for readers who haven't met the project yet */
+  about: string;
   requirement: string;
   work: string;
   check: string;
@@ -56,6 +60,8 @@ export interface CaseStudy {
   summary: string;
   /** the live site, '' hides the button */
   url: string;
+  /** a companion case study, linked from the header */
+  related?: { slug: string; label: string };
   /** rich sections, rendered top to bottom */
   sections: { heading: string; body: string[] }[];
   /** quick facts shown in a sidebar */

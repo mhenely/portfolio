@@ -58,6 +58,14 @@
   color: var(--highlight);
 }
 
+.about {
+  display: block;
+  color: var(--band-soft);
+  font-family: var(--font-body);
+  font-size: var(--small);
+  font-weight: 400;
+}
+
 @media (max-width: 760px) {
   .table,
   .table tbody,

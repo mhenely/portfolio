@@ -2,25 +2,21 @@
   max-width: var(--max-width);
   margin: 0 auto;
   padding: var(--section) var(--gutter);
+  display: grid;
+  grid-template-columns: 1fr 290px;
+  gap: 48px;
+  align-items: start;
 }
 
 .title {
-  font-size: clamp(2.3rem, 6.4vw, 4.4rem);
+  font-size: clamp(2.3rem, 5.4vw, 4.1rem);
   max-width: 21ch;
-  margin-bottom: 40px;
+  margin-bottom: 32px;
 }
 
 .keep,
 .title mark {
   white-space: nowrap;
-}
-
-.lower {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: end;
-  gap: 36px;
 }
 
 .intro {
@@ -35,12 +31,38 @@
   gap: 12px;
 }
 
+.photo {
+  width: 100%;
+  border-radius: 6px;
+}
+
 .credentials {
-  min-width: 220px;
+  margin-top: 12px;
 }
 
 .credentials li {
   padding: 8px 0;
-  border-top: 1px solid var(--line);
   font-weight: 500;
+}
+
+.credentials li + li {
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .side {
+    display: grid;
+    grid-template-columns: minmax(0, 170px) 1fr;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .credentials {
+    margin-top: 0;
+  }
 }

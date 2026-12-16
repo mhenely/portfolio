@@ -21,7 +21,10 @@ export default function Trace() {
           <tbody>
             {trace.map((row) => (
               <tr key={row.project}>
-                <th scope="row">{row.project}</th>
+                <th scope="row">
+                  {row.project}
+                  <span className={styles.about}>{row.about}</span>
+                </th>
                 <td data-label="What’s required">{row.requirement}</td>
                 <td data-label="What I made">{row.work}</td>
                 <td data-label="How it’s checked">{row.check}</td>

@@ -28,8 +28,22 @@ test.each(projects.filter((p) => p.hasCaseStudy))(
     expect(
       screen.getByRole("heading", { level: 1, name: p.title }),
     ).toBeInTheDocument();
+    expect(document.title).toBe(`${p.title} | Matt Henely`);
   },
 );
+
+test("the BitBuilder pages link to each other", async () => {
+  renderWithProviders(<App />, { route: "/projects/bitbuilder" });
+  await userEvent.click(
+    screen.getByRole("link", { name: "Read the AI risk assessment" }),
+  );
+  await userEvent.click(
+    screen.getByRole("link", { name: "See how BitBuilder was built" }),
+  );
+  expect(
+    screen.getByRole("heading", { level: 1, name: "BitBuilder" }),
+  ).toBeInTheDocument();
+});
 
 test.each(["/resume", "/top-secret"])("%s shows the resume", (route) => {
   renderWithProviders(<App />, { route });

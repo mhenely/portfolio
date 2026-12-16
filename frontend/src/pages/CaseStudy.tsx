@@ -3,12 +3,14 @@ import { ArrowLeft } from "lucide-react";
 import ProjectImages from "../components/ProjectImages";
 import { caseStudies, projects } from "../data/profile";
 import NotFound from "./NotFound";
+import { usePageTitle } from "../hooks/usePageTitle";
 import styles from "./CaseStudy.module.css";
 
 export default function CaseStudy() {
   const { slug } = useParams();
   const study = caseStudies.find((c) => c.slug === slug);
   const project = projects.find((p) => p.slug === slug);
+  usePageTitle(project?.title ?? "Page not found");
 
   if (!study || !project) return <NotFound />;
 
@@ -31,6 +33,14 @@ export default function CaseStudy() {
             >
               Visit the site
             </a>
+          )}
+          {study.related && (
+            <Link
+              className="button quiet"
+              to={`/projects/${study.related.slug}`}
+            >
+              {study.related.label}
+            </Link>
           )}
           {project.repo && (
             <a

@@ -1,4 +1,5 @@
 import { profile, resume, skills } from "../data/profile";
+import { usePageTitle } from "../hooks/usePageTitle";
 import type { ResumeRole } from "../types";
 import styles from "./Resume.module.css";
 
@@ -20,6 +21,8 @@ function Role({ role }: { role: ResumeRole }) {
 }
 
 export default function Resume() {
+  usePageTitle("Resume");
+
   return (
     <article className={styles.page}>
       <header className={styles.header}>

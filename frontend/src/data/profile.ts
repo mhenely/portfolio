@@ -14,6 +14,7 @@ import type {
 export const profile: Profile = {
   name: "Matt Henely",
   credentials: ["JD", "D.C. Bar", "AIGP", "Software engineer"],
+  photo: "/matt-henely.jpg",
   intro:
     "I assess AI tools, write the policies that govern them, and build software myself. " +
     "That means I can read the regulation and the code it applies to.",
@@ -38,6 +39,7 @@ export const profile: Profile = {
 export const trace: TraceRow[] = [
   {
     project: "PaidRight",
+    about: "Compliance app for contractors",
     requirement:
       "Oregon and Washington lien statutes set deadlines that contractors can’t afford to miss.",
     work: "A rules engine that turns each state’s statute into deadlines a contractor can track.",
@@ -45,12 +47,14 @@ export const trace: TraceRow[] = [
   },
   {
     project: "BitBuilder",
+    about: "Writing app for comedians",
     requirement: "One customer’s private material must never reach another.",
     work: "Every request is limited to a single workspace, through one shared access check.",
     check: "Automated tests that try to read another customer’s data.",
   },
   {
     project: "BitBuilder AI risk assessment",
+    about: "Governance review",
     requirement:
       "The NIST AI Risk Management Framework calls for AI risks to be mapped, measured and managed.",
     work: "A written assessment of the app’s AI transcription, with rated risks and conditions for continued use.",
@@ -176,8 +180,8 @@ export const projects: Project[] = [
     title: "Pick-Yum",
     kind: "software",
     description:
-      "Settles where to eat with a coin flip, a roulette spin or a live group vote. Votes " +
-      "update for everyone in real time.",
+      "Settles where to eat with a coin flip, a roulette spin or a live group vote. Search " +
+      "runs on an open restaurant dataset I host myself, after commercial data became too expensive.",
     tech: ["React", "TypeScript", "Express", "Prisma", "PostgreSQL", "Redis"],
     demo: "https://www.pick-yum.com",
     repo: "",
@@ -188,16 +192,6 @@ export const projects: Project[] = [
         alt: "Pick-Yum’s home page with a coin flip between two restaurants",
       },
     ],
-  },
-  {
-    slug: "me-store",
-    title: "The “Me” Store",
-    kind: "software",
-    description: "A small storefront where the products are my interests.",
-    tech: ["React", "Vite"],
-    demo: "https://mhenely.netlify.app",
-    repo: "https://github.com/mhenely/onlineStore",
-    hasCaseStudy: false,
   },
 ];
 
@@ -260,7 +254,7 @@ export const resume: ResumeData = {
       period: "Aug 2015 – Dec 2017",
       points: [
         "Handled compliance work for a Division I program, including practice-hour limits and recruiting rules.",
-        "Supported training and player development, and worked with coaches, medical staff and the Director of Operations on logistics and travel.",
+        "Supported training and player development during two ACC Championship seasons (2015 and 2016), and worked with coaches, medical staff and the Director of Operations on logistics and travel.",
       ],
     },
     {
@@ -310,6 +304,7 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "BitBuilder uses AI to transcribe recorded performances and match them to the written script. I assessed that feature the way I would assess a tool someone else wanted to adopt.",
     url: "",
+    related: { slug: "bitbuilder", label: "See how BitBuilder was built" },
     facts: [
       { label: "Role", value: "Assessor, and developer of the app" },
       {
@@ -351,21 +346,28 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "bitbuilder",
     summary:
-      "A workbench that takes a stand-up comic from a half-formed idea all the way to the stage — premises, jokes, timed sets, and a live performance mode.",
+      "A writing and performance app for stand-up comedians, covering the whole path from a rough idea to a recorded set.",
     url: "https://www.bitbuilderapp.com",
+    related: {
+      slug: "bitbuilder-ai-risk-assessment",
+      label: "Read the AI risk assessment",
+    },
     facts: [
       {
         label: "Role",
-        value: "Solo developer — design, frontend, backend, infra",
+        value: "Solo developer: design, frontend, backend, infrastructure",
       },
       {
         label: "Stack",
         value: "React, TypeScript, D3, Express, PostgreSQL, Capacitor",
       },
       {
+        label: "AI",
+        value: "AssemblyAI for transcription, Claude for script matching",
+      },
+      {
         label: "Status",
-        value:
-          "Live on web; preparing Apple App Store submission (iPhone & iPad)",
+        value: "Live on the web; preparing for the App Store",
       },
       { label: "Year", value: "2026" },
     ],
@@ -373,56 +375,35 @@ export const caseStudies: CaseStudy[] = [
       {
         heading: "The problem",
         body: [
-          "Writing stand-up is a famously messy process. Most comedians scatter their " +
-            "material across a notes app for fragments, a spreadsheet for setlists, voice " +
-            "memos from open mics, and memory for what actually landed. Nothing connects an " +
-            "early premise to the joke it became, or that joke to how it played on stage.",
-          "BitBuilder is a single, purpose-built workspace for the whole pipeline — from the " +
-            "first idea to the set you take to the mic.",
+          "Most comedians keep ideas in a notes app, setlists in a spreadsheet and recordings in voice memos. Nothing connects an early idea to the joke it became, or the joke to how it went on stage.",
         ],
       },
       {
         heading: "What I built",
         body: [
-          "BitBuilder is a four-stage funnel. Ideas is a quick-capture inbox for raw " +
-            "material. The Premise Builder is an interactive, force-directed bubble chart " +
-            "where comics map how ideas connect — each path from a root idea out to a leaf " +
-            "becomes a “premise.” The Joke Builder turns those premises into written jokes " +
-            "with tags, act-outs, and reusable “bits.” The Set Builder assembles jokes into " +
-            "timed sets for a specific show.",
-          "The payoff is Stage View: a full-screen performance mode with a swipeable card " +
-            "deck, a per-joke stopwatch, optional audio recording with automatic " +
-            "transcription, and a memorization mode that hides the text. It’s a full-stack " +
-            "TypeScript app — React + Vite + D3 on the front end, Express + PostgreSQL on the " +
-            "back — with email and OAuth sign-in, offline read support, a Pro tier with " +
-            "in-app purchases, and a single codebase wrapped with Capacitor for iPhone and iPad.",
+          "BitBuilder keeps all of it in one place. Comedians capture ideas, map how they connect, turn them into written jokes and arrange those jokes into timed sets.",
+          "On stage, the app shows one joke at a time with a running timer and can record the show. Afterward, the comedian can see where the laughs landed and compare what they wrote with what they said.",
         ],
       },
       {
-        heading: "Interesting challenges",
+        heading: "Where AI fits",
         body: [
-          "The premise mapper is the heart of the app and the hardest part. It’s a D3 " +
-            "force-directed simulation that has to stay legible while the user drags bubbles " +
-            "around: new bubbles spawn into whatever direction has the most open space (the " +
-            "algorithm samples angles around the parent and avoids crowding into neighboring " +
-            "clusters), labels wrap and resize to fit inside variable-radius circles, and the " +
-            "whole chart re-measures itself on resize so it doesn’t drift on iPad Safari.",
-          "Two other problems were satisfying to solve. First, an offline-first read layer: " +
-            "GET responses are cached per-user in IndexedDB, reads fall back to that cache " +
-            "when the network drops, and the retry logic carefully distinguishes safe-to-retry " +
-            "reads from mutations that must never double-write. Second, the data model behind " +
-            "premises — jokes link to a path in a bubble chart by soft reference, so when a " +
-            "comic edits and re-imports a chart, the server diffs the old and new paths, " +
-            "relinks what still matches, and flags anything orphaned instead of silently " +
-            "breaking the connection.",
+          "AssemblyAI turns a recording into text. Claude then works out which part of the transcript belongs to which joke, so the comedian can save the version they performed.",
+          "I limited what the model is allowed to do. It sees the transcript as numbered lines and answers only with line numbers. The app cuts the words from its own copy, so the model can match the wrong lines but cannot invent a quote. A reply the app can’t use is reported as a failure, not as an empty result.",
+          "Each user also has a monthly limit on transcription and matching, set aside before a request is sent, so a retry or a burst of requests can’t run up the bill.",
+        ],
+      },
+      {
+        heading: "Two hard problems",
+        body: [
+          "The idea map has to stay readable while someone drags bubbles around it. New bubbles appear in whichever direction has the most open space, labels wrap to fit their circles, and the map adjusts when the screen changes size.",
+          "Jokes also stay linked to the ideas they came from. When a comedian rearranges a map, the server compares the old and new versions, reconnects what still matches and flags anything left without a home.",
         ],
       },
       {
         heading: "What’s next",
         body: [
-          "BitBuilder is live on the web and in final testing ahead of an Apple App Store " +
-            "submission for iPhone and iPad, with Google Play to follow. Near-term work is " +
-            "polishing the mobile experience and the Pro analytics dashboard.",
+          "The web app is live. I’m preparing the iPhone and iPad version for the App Store, with Google Play to follow.",
         ],
       },
     ],
@@ -430,71 +411,43 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "pick-yum",
     summary:
-      "A restaurant decision app that turns “I don’t know, where do you want to go?” into a coin flip, a roulette spin, or a live group vote.",
+      "A restaurant app that settles “I don’t know, where do you want to go?” with a coin flip, a roulette spin or a live group vote.",
     url: "https://www.pick-yum.com",
     facts: [
-      { label: "Role", value: "Solo developer — full-stack + infra" },
+      { label: "Role", value: "Solo developer: full stack and infrastructure" },
       {
         label: "Stack",
         value: "React, TypeScript, Redux, Express, Prisma, PostgreSQL, Redis",
       },
-      {
-        label: "Status",
-        value: "Live on web; fixing known bugs ahead of wider release",
-      },
+      { label: "Status", value: "Live on the web" },
       { label: "Year", value: "2024–present" },
     ],
     sections: [
       {
         heading: "The problem",
         body: [
-          "“Where should we eat?” is a deceptively hard question — especially in a group, " +
-            "where everyone defers and no one decides. Pick-Yum breaks the deadlock: it lets " +
-            "you save the places you’d actually go, then hands the decision to something " +
-            "neutral — a coin flip, a roulette wheel, or a live vote among friends.",
+          "Choosing a restaurant is hard in a group, because everyone defers and no one decides. Pick-Yum lets people save the places they would actually go, then hands the decision to something neutral.",
         ],
       },
       {
         heading: "What I built",
         body: [
-          "Solo, end to end. Users search nearby restaurants through the Google Places API, " +
-            "save them into custom lists, and resolve a pick with a coin flip or a spinning " +
-            "roulette wheel. Groups get more: create a session, share a link, and everyone — " +
-            "including guests with no account — votes in real time, with approval and " +
-            "ranked-choice options and automatic tiebreakers. There’s also multi-day trip " +
-            "planning with per-meal voting, a personal insights dashboard (favorite cuisines, " +
-            "neglected spots, decision trends), and reviews.",
-          "The stack is React + TypeScript + Redux Toolkit on the front end and Express + " +
-            "Prisma + PostgreSQL on the back, with Redis powering the real-time pieces. Live " +
-            "vote updates fan out across server instances over Redis pub/sub and stream to " +
-            "clients via Server-Sent Events.",
+          "People search nearby restaurants, save them to lists and settle the choice with a coin flip or a roulette wheel. Groups can start a session, share a link and vote together, including guests without an account. There is also trip planning, with a vote for each meal.",
         ],
       },
       {
-        heading: "Interesting challenges",
+        heading: "Live group voting",
         body: [
-          "The most technically interesting piece is the live group-voting system. A host " +
-            "opens a session and shares a link, and anyone — including guests with no " +
-            "account — can join and vote in real time. Vote changes fan out across server " +
-            "instances over Redis pub/sub and stream to each client over Server-Sent Events, " +
-            "so the tally updates live for everyone at once. Voting supports both approval " +
-            "and ranked-choice (instant-runoff), with automatic tiebreakers that fall back " +
-            "to — fittingly — a coin flip or a roulette spin.",
-          "The harder, less glamorous problem is cost. Pick-Yum depends on the Google Places " +
-            "API, so I built request caching, deduplication, per-user usage tracking, and " +
-            "rate limiting to keep spend measured and bounded rather than guessed. Even so, " +
-            "the per-user economics of a Places-dependent product aren’t yet where they’d " +
-            "need to be for a wide public launch — bringing them down is the current focus, " +
-            "and the honest reason the app isn’t open to everyone yet.",
+          "Everyone in a session sees the tally change as votes come in. Redis passes each vote between servers, and Server-Sent Events carry it to every open screen.",
+          "Groups can vote by approval or by ranked choice, with automatic tiebreakers that fall back to a coin flip or a roulette spin.",
         ],
       },
       {
-        heading: "What’s next",
+        heading: "Replacing the data source",
         body: [
-          "Pick-Yum is live, and I’m fixing the last known web and mobile bugs to make it " +
-            "fully portfolio-ready. The larger goal is driving the Google Places cost-per-user " +
-            "low enough to support a wider release; a possible iOS App Store submission would " +
-            "follow.",
+          "Pick-Yum first relied on commercial restaurant data. As Yelp and Google Places prices rose, every search cost money, and the app became too expensive to grow.",
+          "I moved search to Overture Maps, an open dataset. I download it by region, filter it down to places to eat and drink, and store it in my own database: about 440,000 places across 23 U.S. metro areas. In a five-mile test search in Portland, Google, which caps its results, returned 32 places. The new index returned 5,302, with no charge per search.",
+          "The open data has no ratings, prices or photos, and keeping it current is now my job. To fill the gap, the app asks Google for those details only when someone opens a restaurant, then saves them so it doesn’t pay for the same lookup each time.",
         ],
       },
     ],
