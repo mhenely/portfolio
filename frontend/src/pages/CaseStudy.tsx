@@ -1,6 +1,6 @@
 import { useParams, Link } from "react-router-dom";
-import { ArrowLeft, ExternalLink, ImageIcon } from "lucide-react";
-import { GithubIcon } from "../components/icons/BrandIcons";
+import { ArrowLeft } from "lucide-react";
+import ProjectImages from "../components/ProjectImages";
 import { caseStudies, projects } from "../data/profile";
 import NotFound from "./NotFound";
 import styles from "./CaseStudy.module.css";
@@ -14,50 +14,42 @@ export default function CaseStudy() {
 
   return (
     <article className={styles.page}>
-      <Link to="/#projects" className={styles.back}>
-        <ArrowLeft size={16} /> Back to projects
+      <Link to="/#work" className={styles.back}>
+        <ArrowLeft size={16} /> All work
       </Link>
 
       <header className={styles.header}>
-        <p className={styles.kicker}>case study</p>
         <h1 className={styles.title}>{project.title}</h1>
         <p className={styles.summary}>{study.summary}</p>
         <div className={styles.headerActions}>
           {study.url && (
             <a
-              className={styles.primary}
+              className="button"
               href={study.url}
               target="_blank"
               rel="noreferrer"
             >
-              <ExternalLink size={16} /> Visit live site
+              Visit the site
             </a>
           )}
           {project.repo && (
             <a
-              className={styles.ghost}
+              className="button quiet"
               href={project.repo}
               target="_blank"
               rel="noreferrer"
             >
-              <GithubIcon size={16} /> View code
+              View the code
             </a>
           )}
         </div>
       </header>
 
-      <div className={styles.hero}>
-        {project.image ? (
-          <img src={project.image} alt={`${project.title} screenshot`} />
-        ) : (
-          <div className={styles.heroPlaceholder}>
-            <ImageIcon size={28} />
-            <span>
-              Add a screenshot in /public and set `image` in the data file
-            </span>
-          </div>
-        )}
-      </div>
+      {project.images && (
+        <div className={styles.images}>
+          <ProjectImages images={project.images} />
+        </div>
+      )}
 
       <div className={styles.body}>
         <div className={styles.content}>
@@ -83,13 +75,6 @@ export default function CaseStudy() {
               </div>
             ))}
           </dl>
-          <ul className={styles.factTech}>
-            {project.tech.map((t) => (
-              <li key={t} className={styles.tag}>
-                {t}
-              </li>
-            ))}
-          </ul>
         </aside>
       </div>
     </article>

@@ -7,17 +7,18 @@ import { useLocation } from "react-router-dom";
  * - navigating to a new page (no hash) scrolls to top
  */
 export function useScrollManager() {
-  const { pathname, hash } = useLocation();
+  // `key` changes on every click, so repeat clicks on a link scroll again
+  const { pathname, hash, key } = useLocation();
 
   useEffect(() => {
     if (hash) {
       const id = hash.slice(1);
       // wait a frame so the target has rendered
       requestAnimationFrame(() => {
-        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+        document.getElementById(id)?.scrollIntoView();
       });
     } else {
       window.scrollTo({ top: 0 });
     }
-  }, [pathname, hash]);
+  }, [pathname, hash, key]);
 }

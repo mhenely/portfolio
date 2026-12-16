@@ -1,66 +1,34 @@
-import { Link } from "react-router-dom";
-import { Lock, Mail } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "../icons/BrandIcons";
 import { profile } from "../../data/profile";
-import { useSecrets } from "../../secrets/SecretsProvider";
 import styles from "./Footer.module.css";
 
+/** Closing contact block, shared by every page. */
 export default function Footer() {
-  const year = new Date().getFullYear();
-  const { count, total } = useSecrets();
-
   return (
-    <footer className={styles.footer}>
+    <footer id="contact" className={styles.footer}>
       <div className={styles.inner}>
-        <span className={styles.copy}>
-          © {year} {profile.name}
-        </span>
-
-        <div className={styles.social}>
-          {profile.github && (
-            <a
-              href={profile.github}
-              aria-label="GitHub"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <GithubIcon size={18} />
-            </a>
-          )}
-          {profile.linkedin && (
-            <a
-              href={profile.linkedin}
-              aria-label="LinkedIn"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <LinkedinIcon size={18} />
-            </a>
-          )}
-          <a href={`mailto:${profile.email}`} aria-label="Email">
-            <Mail size={18} />
+        <div>
+          <h2 className={styles.title}>Get in touch</h2>
+          <a className={styles.email} href={`mailto:${profile.email}`}>
+            {profile.email}
           </a>
         </div>
-
-        {/* Secrets counter — only appears once the first one is found. */}
-        {count > 0 && (
-          <span
-            className={styles.secrets}
-            title="Easter eggs you've discovered"
-          >
-            secrets: {count}/{total}
-          </span>
-        )}
-
-        {/* The subtle breadcrumb to /top-secret — for the curious. */}
-        <Link
-          to="/top-secret"
-          className={styles.classified}
-          aria-label="Classified"
-        >
-          <Lock size={13} />
-          <span>classified</span>
-        </Link>
+        <ul className={styles.links}>
+          {profile.linkedin && (
+            <li>
+              <a href={profile.linkedin} target="_blank" rel="noreferrer">
+                LinkedIn
+              </a>
+            </li>
+          )}
+          {profile.github && (
+            <li>
+              <a href={profile.github} target="_blank" rel="noreferrer">
+                GitHub
+              </a>
+            </li>
+          )}
+          <li>{profile.location}</li>
+        </ul>
       </div>
     </footer>
   );

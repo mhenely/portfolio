@@ -2,18 +2,23 @@
 
 export interface Profile {
   name: string;
-  role: string;
-  /** short terminal-style lines for the hero visual */
-  tagline: string;
+  credentials: string[];
+  intro: string;
   about: string[];
+  location: string;
   email: string;
   github: string;
   linkedin: string;
-  twitter: string;
-  /** path to a PDF placed in /public, e.g. '/resume.pdf' */
+  /** path to a PDF placed in /public, e.g. '/resume.pdf'; '' hides the button */
   resumeUrl: string;
-  /** the live URL of the "me" store; '' renders a coming-soon state */
-  storeUrl: string;
+}
+
+/** One requirement followed through to the work it led to and how it's checked. */
+export interface TraceRow {
+  project: string;
+  requirement: string;
+  work: string;
+  check: string;
 }
 
 export interface SkillGroup {
@@ -21,31 +26,35 @@ export interface SkillGroup {
   items: string[];
 }
 
+export interface ProjectImage {
+  /** path in /public */
+  src: string;
+  alt: string;
+}
+
 export interface Project {
   /** stable url-safe id; case-study route is /projects/<slug> */
   slug: string;
   title: string;
+  /** which group the entry appears under on the home page */
+  kind: "governance" | "software";
   description: string;
   tech: string[];
-  /** live deployment, '' hides the button */
+  /** live deployment, '' hides the link */
   demo: string;
-  /** source repo, '' hides the button */
+  /** source repo, '' hides the link */
   repo: string;
-  /** show the larger highlighted card by default */
-  featured: boolean;
   /** true => links to a /projects/<slug> case study page */
   hasCaseStudy: boolean;
-  /** label override for the primary link (e.g. "Browse the store") */
-  demoLabel?: string;
-  /** optional screenshot path (in /public); falls back to a placeholder */
-  image?: string;
+  /** one wide image, or several phone screenshots */
+  images?: ProjectImage[];
 }
 
 export interface CaseStudy {
   slug: string;
   /** one-line summary shown under the title */
   summary: string;
-  /** the live site */
+  /** the live site, '' hides the button */
   url: string;
   /** rich sections, rendered top to bottom */
   sections: { heading: string; body: string[] }[];
@@ -53,7 +62,7 @@ export interface CaseStudy {
   facts: { label: string; value: string }[];
 }
 
-export interface ResumeEntry {
+export interface ResumeRole {
   title: string;
   org: string;
   period: string;
@@ -62,6 +71,9 @@ export interface ResumeEntry {
 
 export interface ResumeData {
   summary: string;
-  experience: ResumeEntry[];
-  education: ResumeEntry[];
+  experience: ResumeRole[];
+  /** shown on /resume only, below the main experience */
+  earlier: ResumeRole[];
+  education: { title: string; org: string; note?: string }[];
+  certifications: string[];
 }

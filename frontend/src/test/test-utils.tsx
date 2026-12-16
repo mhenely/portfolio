@@ -1,21 +1,21 @@
-import type { ReactElement, ReactNode } from "react";
+import type { ReactElement } from "react";
 import { render, type RenderOptions } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { SecretsProvider } from "../secrets/SecretsProvider";
 
-function AllProviders({ children }: { children: ReactNode }) {
-  return (
-    <MemoryRouter>
-      <SecretsProvider>{children}</SecretsProvider>
-    </MemoryRouter>
-  );
-}
-
+/** Render inside a router, optionally starting at a given path. */
 export function renderWithProviders(
   ui: ReactElement,
-  options?: Omit<RenderOptions, "wrapper">,
+  {
+    route = "/",
+    ...options
+  }: Omit<RenderOptions, "wrapper"> & { route?: string } = {},
 ) {
-  return render(ui, { wrapper: AllProviders, ...options });
+  return render(ui, {
+    wrapper: ({ children }) => (
+      <MemoryRouter initialEntries={[route]}>{children}</MemoryRouter>
+    ),
+    ...options,
+  });
 }
 
 export * from "@testing-library/react";

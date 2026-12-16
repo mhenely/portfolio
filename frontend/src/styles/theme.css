@@ -1,46 +1,34 @@
-/* ==========================================================================
-   Theme tokens — the single source of truth for the site's look.
-   Tweak these values to re-skin the entire portfolio.
-   ========================================================================== */
+/* Theme tokens: the single source of truth for the site's look.
+   Direction: a marked-up document. Cool paper, ink blue, one highlighter. */
 
 :root {
-  /* Surfaces */
-  --bg: #0d1117;
-  --bg-elev: #161b22;
-  --bg-elev-2: #1c2230;
-  --border: #283041;
-  --border-strong: #3a4458;
+  --paper: #f5f8f9;
+  --ink: #15293b;
+  --ink-soft: #4b5d6b;
+  --line: #cfd9df;
+  --link: #1c5484;
+  --highlight: #ffe45c;
 
-  /* Text */
-  --text: #e6edf3;
-  --text-muted: #8b949e;
-  --text-faint: #5b6573;
+  /* on the dark band */
+  --band-text: #eef4f7;
+  --band-soft: #b3c4d0;
+  --band-line: #38506380;
 
-  /* Accent (teal) */
-  --accent: #2dd4bf;
-  --accent-strong: #14b8a6;
-  --accent-soft: rgba(45, 212, 191, 0.12);
-  --accent-text: #0d1117;
+  --font-display: "Source Serif 4 Variable", Georgia, serif;
+  --font-body: "Public Sans Variable", system-ui, sans-serif;
 
-  /* Typography */
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+  --h1: clamp(2.1rem, 5vw, 3.25rem);
+  --h2: clamp(1.5rem, 3vw, 1.9rem);
+  --h3: 1.3rem;
+  --small: 0.9rem;
 
-  /* Radius */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
-
-  /* Layout */
-  --max-width: 1080px;
+  --max-width: 1120px;
+  --gutter: clamp(20px, 4vw, 40px);
+  --section: clamp(56px, 8vw, 96px);
   --nav-height: 64px;
 
-  /* Motion */
-  --ease: cubic-bezier(0.4, 0, 0.2, 1);
-  --dur: 200ms;
+  color-scheme: light;
 }
-
-/* Reset / base ----------------------------------------------------------- */
 
 *,
 *::before,
@@ -60,38 +48,59 @@ html {
 
 body {
   min-height: 100vh;
-  background-color: var(--bg);
-  color: var(--text);
-  font-family: var(--font-sans);
-  font-size: 16px;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
   line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
 }
 
 h1,
 h2,
-h3,
-h4 {
-  line-height: 1.2;
+h3 {
+  font-family: var(--font-display);
   font-weight: 600;
-  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1 {
+  line-height: 1.12;
+  letter-spacing: -0.015em;
 }
 
 a {
+  color: var(--link);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+mark {
   color: inherit;
-  text-decoration: none;
+  background: linear-gradient(
+    transparent 12%,
+    var(--highlight) 12%,
+    var(--highlight) 92%,
+    transparent 92%
+  );
+  padding: 0 0.12em;
+  margin: 0 -0.12em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 img,
 svg {
   display: block;
   max-width: 100%;
+  height: auto;
 }
 
 button {
-  font-family: inherit;
-  font-size: inherit;
+  font: inherit;
   cursor: pointer;
 }
 
@@ -101,51 +110,62 @@ ul {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: var(--radius-sm);
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
 }
 
-/* Respect users who prefer less motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
 }
 
-/* Shared helpers --------------------------------------------------------- */
+/* Shared helpers */
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+.button {
+  display: inline-block;
+  padding: 11px 20px;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  text-decoration: none;
 }
 
-/* visible only when focused — for the skip-to-content link */
+.button:hover {
+  background: var(--link);
+  border-color: var(--link);
+}
+
+.button.quiet {
+  background: transparent;
+  color: var(--ink);
+}
+
+.button.quiet:hover {
+  border-color: var(--link);
+  color: var(--link);
+}
+
+/* visible only when focused, for the skip-to-content link */
 .skip-link {
   position: absolute;
   left: 12px;
-  top: -48px;
+  top: -60px;
   z-index: 1000;
-  background: var(--accent);
-  color: var(--accent-text);
+  background: var(--ink);
+  color: var(--paper);
   padding: 8px 14px;
-  border-radius: var(--radius-sm);
-  font-weight: 600;
-  transition: top var(--dur) var(--ease);
 }
+
 .skip-link:focus {
   top: 12px;
+}
+
+@media print {
+  header:has(nav),
+  .button {
+    display: none;
+  }
 }

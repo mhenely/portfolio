@@ -1,17 +1,15 @@
 import Hero from "../components/sections/Hero";
-import Projects from "../components/sections/Projects";
-import About from "../components/sections/About";
-import Skills from "../components/sections/Skills";
-import Contact from "../components/sections/Contact";
+import Trace from "../components/sections/Trace";
+import Work from "../components/sections/Work";
+import Background from "../components/sections/Background";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <Projects />
-      <About />
-      <Skills />
-      <Contact />
+      <Trace />
+      <Work />
+      <Background />
     </>
   );
 }
