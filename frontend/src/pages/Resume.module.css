@@ -23,7 +23,7 @@
   display: grid;
   grid-template-columns: 180px 1fr;
   gap: 16px 40px;
-  border-top: 2px solid var(--ink);
+  border-top: 1px solid var(--ink);
   padding: 24px 0 44px;
 }
 

@@ -1,7 +1,7 @@
 .wide img,
 .phones img {
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: 4px;
 }
 
 .wide img {
@@ -11,5 +11,5 @@
 .phones {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+  gap: 14px;
 }

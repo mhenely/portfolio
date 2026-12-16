@@ -1,5 +1,6 @@
 // ============================================================================
-//  All site content lives here. Change a value, save, and the site updates.
+//  Shared content: profile, projects, case studies, skills and resume.
+//  Copy for the Home, Governance and About pages is in src/pages.
 // ============================================================================
 
 import type {
@@ -8,24 +9,12 @@ import type {
   SkillGroup,
   CaseStudy,
   ResumeData,
-  TraceRow,
 } from "../types";
 
 export const profile: Profile = {
   name: "Matt Henely",
   credentials: ["JD", "D.C. Bar", "AIGP", "Software engineer"],
   photo: "/matt-henely.jpg",
-  intro:
-    "I assess AI tools, write the policies that govern them, and build software myself. " +
-    "That means I can read the regulation and the code it applies to.",
-  about: [
-    "I trained as a lawyer at Washington University in St. Louis and as a software " +
-      "engineer at Codesmith. I have worked in litigation, advised companies on " +
-      "executive and financial liability risk, and shipped full-stack products on my own.",
-    "AI governance uses all of it. Reviewing an AI tool means reading the vendor’s terms, " +
-      "finding out where the data goes, and testing whether the output can be trusted. " +
-      "I can do each of those directly.",
-  ],
   location: "Portland, Oregon",
   // Leave any field '' to hide that link.
   email: "henely.matt@gmail.com",
@@ -34,33 +23,6 @@ export const profile: Profile = {
   // To show a download button, put a PDF in /public and set this to "/resume.pdf".
   resumeUrl: "",
 };
-
-// --- From requirement to check (home page) --------------------------------
-export const trace: TraceRow[] = [
-  {
-    project: "PaidRight",
-    about: "Compliance app for contractors",
-    requirement:
-      "Oregon and Washington lien statutes set deadlines that contractors can’t afford to miss.",
-    work: "A rules engine that turns each state’s statute into deadlines a contractor can track.",
-    check: "Tested against 6,480 scenarios.",
-  },
-  {
-    project: "BitBuilder",
-    about: "Writing app for comedians",
-    requirement: "One customer’s private material must never reach another.",
-    work: "Every request is limited to a single workspace, through one shared access check.",
-    check: "Automated tests that try to read another customer’s data.",
-  },
-  {
-    project: "BitBuilder AI risk assessment",
-    about: "Governance review",
-    requirement:
-      "The NIST AI Risk Management Framework calls for AI risks to be mapped, measured and managed.",
-    work: "A written assessment of the app’s AI transcription, with rated risks and conditions for continued use.",
-    check: "An accuracy and bias test plan is written. Testing comes next.",
-  },
-];
 
 // --- Skills ---------------------------------------------------------------
 export const skills: SkillGroup[] = [
@@ -123,33 +85,6 @@ export const projects: Project[] = [
     hasCaseStudy: true,
   },
   {
-    slug: "law-firm-ai-governance",
-    title: "AI governance for small and midsize law firms",
-    kind: "governance",
-    description:
-      "A service I’m launching to review proposed AI tools, vet vendors and draft AI use " +
-      "policies that protect client confidentiality. Its framework is aligned with the NIST " +
-      "AI RMF and ISO/IEC 42001. This is a consulting service and does not include legal " +
-      "advice or representation.",
-    tech: ["AI use policies", "Tool intake", "Vendor vetting"],
-    demo: "",
-    repo: "",
-    hasCaseStudy: false,
-  },
-  {
-    slug: "paidright",
-    title: "PaidRight",
-    kind: "governance",
-    description:
-      "A contractor compliance app, in development with a collaborator, that tracks licenses " +
-      "and lien deadlines by jurisdiction. Its rules engine is built from Oregon and " +
-      "Washington lien statutes.",
-    tech: ["Statutes as code", "Scenario testing"],
-    demo: "",
-    repo: "",
-    hasCaseStudy: false,
-  },
-  {
     slug: "bitbuilder",
     title: "BitBuilder",
     kind: "software",
@@ -190,6 +125,24 @@ export const projects: Project[] = [
       {
         src: "/work/pick-yum.jpg",
         alt: "Pick-Yum’s home page with a coin flip between two restaurants",
+      },
+    ],
+  },
+  {
+    slug: "me-store",
+    title: "The “Me” Store",
+    kind: "software",
+    description:
+      "An online store stocked with the things I love instead of things to buy. Browse the " +
+      "sports, food, travel, hobbies, books and music to get to know me.",
+    tech: ["MongoDB", "Express", "React", "Node.js"],
+    demo: "https://mhenely.netlify.app",
+    repo: "https://github.com/mhenely/onlineStore",
+    hasCaseStudy: false,
+    images: [
+      {
+        src: "/work/me-store.jpg",
+        alt: "Four items from the store: soccer, Italian food, Paris and a soccer match",
       },
     ],
   },
@@ -332,7 +285,7 @@ export const caseStudies: CaseStudy[] = [
         heading: "What it produced",
         body: [
           "The result is a written recommendation of the kind a review committee could act on: a risk register with ratings and evidence, conditions with deadlines, and a test plan for transcription accuracy and bias.",
-          "I’m making the resulting changes to the app now. Specific findings stay private until the fixes are in and retested.",
+          "I’ve been changing the app in response, and two of those changes are shown on the Governance page. The other findings stay private until their fixes are in and retested.",
         ],
       },
       {
@@ -447,7 +400,7 @@ export const caseStudies: CaseStudy[] = [
         body: [
           "Pick-Yum first relied on commercial restaurant data. As Yelp and Google Places prices rose, every search cost money, and the app became too expensive to grow.",
           "I moved search to Overture Maps, an open dataset. I download it by region, filter it down to places to eat and drink, and store it in my own database: about 440,000 places across 23 U.S. metro areas. In a five-mile test search in Portland, Google, which caps its results, returned 32 places. The new index returned 5,302, with no charge per search.",
-          "The open data has no ratings, prices or photos, and keeping it current is now my job. To fill the gap, the app asks Google for those details only when someone opens a restaurant, then saves them so it doesn’t pay for the same lookup each time.",
+          "The open data has no ratings, prices or photos, and keeping it current is now my job. I had been working toward a wider launch, but with less to show people about each restaurant, I now use Pick-Yum mostly for myself.",
         ],
       },
     ],

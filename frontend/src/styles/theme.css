@@ -1,30 +1,27 @@
 /* Theme tokens: the single source of truth for the site's look.
-   Direction: a marked-up document. Cool paper, ink blue, one highlighter. */
+   Direction: quiet and precise. White, near-black, one soft blue. */
 
 :root {
-  --paper: #f5f8f9;
-  --ink: #15293b;
-  --ink-soft: #4b5d6b;
-  --line: #cfd9df;
-  --link: #1c5484;
-  --highlight: #ffe45c;
-
-  /* on the dark band */
-  --band-text: #eef4f7;
-  --band-soft: #b3c4d0;
-  --band-line: #38506380;
+  --paper: #fff;
+  --ink: #14202b;
+  --ink-soft: #586673;
+  --line: #dce3e8;
+  --link: #24567f;
+  --tint: #e6eef5;
+  --tint-faint: #f6f8fa;
+  --tint-strong: #d8e6f1;
 
   --font-display: "Source Serif 4 Variable", Georgia, serif;
   --font-body: "Public Sans Variable", system-ui, sans-serif;
 
-  --h1: clamp(2.1rem, 5vw, 3.25rem);
-  --h2: clamp(1.5rem, 3vw, 1.9rem);
+  --h1: clamp(2.3rem, 5vw, 3.6rem);
+  --h2: clamp(1.75rem, 3vw, 2.35rem);
   --h3: 1.3rem;
   --small: 0.9rem;
 
-  --max-width: 1120px;
+  --max-width: 1200px;
   --gutter: clamp(20px, 4vw, 40px);
-  --section: clamp(56px, 8vw, 96px);
+  --section: clamp(72px, 9vw, 112px);
   --nav-height: 64px;
 
   color-scheme: light;
@@ -59,14 +56,15 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.2;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
 h1 {
   line-height: 1.12;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
 }
 
 a {
@@ -76,20 +74,6 @@ a {
 
 a:hover {
   text-decoration-thickness: 2px;
-}
-
-mark {
-  color: inherit;
-  background: linear-gradient(
-    transparent 12%,
-    var(--highlight) 12%,
-    var(--highlight) 92%,
-    transparent 92%
-  );
-  padding: 0 0.12em;
-  margin: 0 -0.12em;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
 }
 
 img,
@@ -126,10 +110,9 @@ ul {
   display: inline-block;
   padding: 11px 20px;
   border: 1px solid var(--ink);
-  border-radius: 4px;
   background: var(--ink);
   color: var(--paper);
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: none;
 }
 

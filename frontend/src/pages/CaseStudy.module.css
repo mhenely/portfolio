@@ -44,7 +44,7 @@
   grid-template-columns: 1fr 280px;
   gap: 56px;
   align-items: start;
-  border-top: 2px solid var(--ink);
+  border-top: 1px solid var(--ink);
   padding-top: 32px;
 }
 

@@ -1,14 +1,14 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { profile } from "../../data/profile";
 import styles from "./Nav.module.css";
 
 const links = [
-  { to: "/#work", label: "Work" },
-  { to: "/#background", label: "Background" },
+  { to: "/governance", label: "Governance" },
+  { to: "/software", label: "Software" },
+  { to: "/about", label: "About" },
   { to: "/resume", label: "Resume" },
-  { to: "#contact", label: "Contact" },
 ];
 
 export default function Nav() {
@@ -37,14 +37,14 @@ export default function Nav() {
           aria-label="Primary"
         >
           {links.map((l) => (
-            <Link
+            <NavLink
               key={l.to}
               to={l.to}
               className={styles.link}
               onClick={() => setOpen(false)}
             >
               {l.label}
-            </Link>
+            </NavLink>
           ))}
         </nav>
       </div>

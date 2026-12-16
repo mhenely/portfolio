@@ -9,26 +9,49 @@ beforeAll(() => {
   Element.prototype.scrollIntoView = vi.fn();
 });
 
-test("home page lists every project", () => {
-  renderWithProviders(<App />);
-  for (const p of projects) {
-    expect(
-      screen.getByRole("heading", { level: 3, name: p.title }),
-    ).toBeInTheDocument();
+test.each(["Governance", "Software", "About", "Resume"])(
+  "the navigation opens the %s page",
+  async (name) => {
+    renderWithProviders(<App />);
+    const nav = screen.getByRole("navigation", { name: "Primary" });
+    await userEvent.click(within(nav).getByRole("link", { name }));
+    expect(screen.getByRole("heading", { level: 1, name })).toBeInTheDocument();
+    expect(document.title).toBe(`${name} | Matt Henely`);
+  },
+);
+
+test("home page links lead to sections that exist", () => {
+  const { container, unmount } = renderWithProviders(<App />);
+  const targets = [...container.querySelectorAll("main h3 a")].map((a) =>
+    a.getAttribute("href")!.split("#"),
+  );
+  unmount();
+  expect(targets).toHaveLength(5);
+  for (const [route, id] of targets) {
+    const page = renderWithProviders(<App />, { route });
+    expect(page.queryByText("This page doesn’t exist")).toBeNull();
+    if (id) expect(page.container.querySelector(`#${id}`)).not.toBeNull();
+    page.unmount();
   }
 });
 
+test.each(projects.filter((p) => p.kind === "software"))(
+  "the Software page lists $title",
+  (p) => {
+    renderWithProviders(<App />, { route: "/software" });
+    expect(
+      screen.getByRole("heading", { level: 2, name: p.title }),
+    ).toBeInTheDocument();
+  },
+);
+
 test.each(projects.filter((p) => p.hasCaseStudy))(
-  "$title links to a case study that exists",
-  async (p) => {
-    renderWithProviders(<App />);
-    await userEvent.click(
-      screen.getByRole("link", { name: `${p.title} case study` }),
-    );
+  "$title has a case study",
+  (p) => {
+    renderWithProviders(<App />, { route: `/projects/${p.slug}` });
     expect(
       screen.getByRole("heading", { level: 1, name: p.title }),
     ).toBeInTheDocument();
-    expect(document.title).toBe(`${p.title} | Matt Henely`);
   },
 );
 

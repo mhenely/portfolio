@@ -5,24 +5,12 @@ export interface Profile {
   credentials: string[];
   /** path to a square headshot in /public */
   photo: string;
-  intro: string;
-  about: string[];
   location: string;
   email: string;
   github: string;
   linkedin: string;
   /** path to a PDF placed in /public, e.g. '/resume.pdf'; '' hides the button */
   resumeUrl: string;
-}
-
-/** One requirement followed through to the work it led to and how it's checked. */
-export interface TraceRow {
-  project: string;
-  /** a few words for readers who haven't met the project yet */
-  about: string;
-  requirement: string;
-  work: string;
-  check: string;
 }
 
 export interface SkillGroup {
@@ -40,7 +28,7 @@ export interface Project {
   /** stable url-safe id; case-study route is /projects/<slug> */
   slug: string;
   title: string;
-  /** which group the entry appears under on the home page */
+  /** software entries are listed on the Software page */
   kind: "governance" | "software";
   description: string;
   tech: string[];

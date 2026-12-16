@@ -22,9 +22,10 @@ npm run dev
 
 ## Where things are
 
-- `frontend/src/data/profile.ts`: all site content
+- `frontend/src/data/profile.ts`: projects, case studies, skills and resume
 - `frontend/src/styles/theme.css`: colors, type and spacing
-- `frontend/src/pages` and `frontend/src/components`: pages and their sections
+- `frontend/src/pages`: each page and its copy
+- `frontend/src/components`: pieces shared between pages
 
 ## Deploy
 

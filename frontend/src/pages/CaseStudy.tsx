@@ -16,8 +16,9 @@ export default function CaseStudy() {
 
   return (
     <article className={styles.page}>
-      <Link to="/#work" className={styles.back}>
-        <ArrowLeft size={16} /> All work
+      <Link to={`/${project.kind}`} className={styles.back}>
+        <ArrowLeft size={16} />{" "}
+        {project.kind === "governance" ? "Governance" : "Software"}
       </Link>
 
       <header className={styles.header}>

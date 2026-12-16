@@ -1,0 +1,182 @@
+.page {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 24px var(--gutter) var(--section);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: clamp(40px, 6vw, 88px);
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  margin-bottom: 28px;
+}
+
+.hero p {
+  max-width: 44ch;
+  margin-bottom: 32px;
+  color: var(--ink-soft);
+  font-size: 1.2rem;
+}
+
+.hero img {
+  width: 100%;
+  aspect-ratio: 1 / 1.1;
+  object-fit: cover;
+  object-position: 35% 50%;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.does {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px 56px;
+  padding: 80px 0;
+}
+
+.does > div {
+  border-top: 1px solid var(--ink);
+  padding-top: 18px;
+}
+
+.does h2 {
+  font-size: 1.6rem;
+  margin-bottom: 6px;
+}
+
+.does p {
+  color: var(--ink-soft);
+}
+
+.work h2 {
+  font-size: var(--h2);
+  margin-bottom: 24px;
+}
+
+.rows {
+  margin-bottom: 64px;
+}
+
+.rows li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 40px;
+  align-items: baseline;
+  padding: 26px 0;
+  border-top: 1px solid var(--line);
+}
+
+.rows li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.rows h3 {
+  font-size: 1.6rem;
+}
+
+.rows h3 a,
+.tile h3 a {
+  text-decoration-thickness: 1px;
+}
+
+.rows p {
+  color: var(--ink-soft);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px 40px;
+}
+
+.tile {
+  position: relative;
+}
+
+.tile h3 {
+  margin: 16px 0 2px;
+  font-size: 1.4rem;
+}
+
+/* the whole row or tile is clickable through its heading link */
+.rows h3 a::after,
+.tile h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.tile > p {
+  color: var(--ink-soft);
+}
+
+.visual {
+  height: 270px;
+  overflow: hidden;
+  background: var(--tint);
+}
+
+.phones {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  padding: 30px 32px 0;
+}
+
+.phones img {
+  border-radius: 8px 8px 0 0;
+}
+
+.cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left;
+}
+
+@media (max-width: 760px) {
+  .hero,
+  .does,
+  .rows li,
+  .tiles {
+    grid-template-columns: 1fr;
+  }
+
+  .hero img {
+    aspect-ratio: 1;
+  }
+
+  .does {
+    padding: 56px 0;
+  }
+
+  .rows {
+    margin-bottom: 44px;
+  }
+
+  .rows h3 {
+    font-size: 1.4rem;
+  }
+
+  .tiles {
+    gap: 36px;
+  }
+
+  .visual {
+    height: 220px;
+  }
+
+  .phones {
+    padding: 22px 20px 0;
+  }
+}
