@@ -2,13 +2,5 @@
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
   "name": "matthenely-site",
   "compatibility_date": "2026-12-01",
-  "assets": {
-    "directory": "./dist",
-    // Let the app handle page addresses such as /resume.
-    "not_found_handling": "single-page-application"
-  },
-  "routes": [
-    { "pattern": "www.matthenely.com", "custom_domain": true },
-    { "pattern": "matthenely.com", "custom_domain": true }
-  ]
+  "pages_build_output_dir": "./dist"
 }

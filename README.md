@@ -29,12 +29,14 @@ npm run dev
 
 ## Deploy
 
-Cloudflare builds and publishes the site on every push to `main`. In the
-Cloudflare build settings, the root directory is `frontend`, the build command
-is `npm run build` and the deploy command is `npx wrangler deploy`.
+Cloudflare Pages builds and publishes the site on every push to `main`. In the
+Cloudflare build settings, the root directory is `frontend` and the build
+command is `npm run build`. `frontend/wrangler.jsonc` sets the output folder.
+The domains are set in the Cloudflare dashboard.
 
-`frontend/wrangler.jsonc` sets the domains and sends every address to the app
-so that pages like `/resume` load directly.
+Cloudflare installs packages with npm 10, which needs entries in the lock file
+that npm 11 leaves out. After changing packages, update it with
+`npx npm@10.9.9 install --package-lock-only`.
 
 Search engines are told not to index the site for now. To allow it, delete
 `frontend/public/_headers`.
