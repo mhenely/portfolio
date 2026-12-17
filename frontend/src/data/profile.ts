@@ -136,8 +136,8 @@ export const projects: Project[] = [
       "An online store stocked with the things I love instead of things to buy. Browse the " +
       "sports, food, travel, hobbies, books and music to get to know me.",
     tech: ["MongoDB", "Express", "React", "Node.js"],
-    demo: "https://mhenely.netlify.app",
-    repo: "https://github.com/mhenely/onlineStore",
+    demo: "https://shopalot.matthenely.com",
+    repo: "https://github.com/mhenely/shopALot",
     hasCaseStudy: false,
     images: [
       {
