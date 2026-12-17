@@ -35,3 +35,6 @@ is `npm run build` and the deploy command is `npx wrangler deploy`.
 
 `frontend/wrangler.jsonc` sets the domains and sends every address to the app
 so that pages like `/resume` load directly.
+
+Search engines are told not to index the site for now. To allow it, delete
+`frontend/public/_headers`.
