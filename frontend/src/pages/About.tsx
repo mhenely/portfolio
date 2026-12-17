@@ -26,14 +26,14 @@ export default function About() {
             <h2>Get to know me</h2>
             <div>
               <p>
-                I built an online store stocked with the things I love instead
-                of things to buy: the sports I play and follow, the food I
-                crave, places I’ve been, and the books and records I keep going
-                back to.
+                I built shopALot, the “Me” store, and stocked it with the things
+                I love instead of things to buy: the sports I play and follow,
+                the food I crave, places I’ve been, and the books and records I
+                keep going back to.
               </p>
               <div className={styles.links}>
                 <a href={store.demo} target="_blank" rel="noreferrer">
-                  Browse the “Me” Store
+                  Browse shopALot
                 </a>
                 <a href={store.repo} target="_blank" rel="noreferrer">
                   View the code

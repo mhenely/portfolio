@@ -130,7 +130,7 @@ export const projects: Project[] = [
   },
   {
     slug: "me-store",
-    title: "The “Me” Store",
+    title: "shopALot, the “Me” store",
     kind: "software",
     description:
       "An online store stocked with the things I love instead of things to buy. Browse the " +
