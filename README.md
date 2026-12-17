@@ -29,5 +29,9 @@ npm run dev
 
 ## Deploy
 
-On Vercel, set the project's root directory to `frontend`. `vercel.json` sends
-every address to the app so that pages like `/resume` load directly.
+Cloudflare builds and publishes the site on every push to `main`. In the
+Cloudflare build settings, the root directory is `frontend`, the build command
+is `npm run build` and the deploy command is `npx wrangler deploy`.
+
+`frontend/wrangler.jsonc` sets the domains and sends every address to the app
+so that pages like `/resume` load directly.
